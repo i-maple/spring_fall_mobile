@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:nested/nested.dart';
-import 'package:spring_fall_mobile/core/di/injection.config.dart';
+import 'package:spring_fall_mobile/core/di/injection.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/constants/supabase_config.dart';
@@ -26,7 +25,7 @@ void main() async {
     anonKey: SupabaseConfig.supabaseAnonKey,
   );
 
-  await getIt.init();
+  configureDependencies();
 
   runApp(const MyApp());
 }
@@ -41,7 +40,7 @@ class MyApp extends StatelessWidget {
     final AppRouter appRouter = AppRouter();
 
     return MultiBlocProvider(
-      providers: <SingleChildWidget>[
+      providers: [
         BlocProvider<AuthBloc>(
           create: (BuildContext context) => AuthBloc(
             loginUseCase: getIt<LoginUseCase>(),

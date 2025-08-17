@@ -30,6 +30,7 @@ import '../../features/authentication/domain/usecases/logout_usecase.dart'
 import '../../features/authentication/domain/usecases/register_usecase.dart'
     as _i257;
 import '../network/api_client.dart' as _i557;
+import '../network/cache_manager.dart' as _i528;
 import '../network/network_info.dart' as _i932;
 import 'injection.dart' as _i464;
 
@@ -46,9 +47,11 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
-    gh.lazySingleton<_i932.NetworkInfo>(() => registerModule.networkInfo);
     gh.lazySingleton<_i557.ApiClient>(() => registerModule.apiClient);
     gh.lazySingleton<_i454.SupabaseClient>(() => registerModule.supabaseClient);
+    gh.lazySingleton<_i528.CacheManager>(
+      () => _i528.CacheManagerImpl(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i1040.AuthLocalDataSource>(
       () => _i1040.AuthLocalDataSourceImpl(
         sharedPreferences: gh<_i460.SharedPreferences>(),
